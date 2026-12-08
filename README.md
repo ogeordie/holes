@@ -98,6 +98,13 @@ a square grid layout (with margins) with the same number of holes.
 
 See the document `holes layout algorithms.pdf` for details of the layout algorithms.
 
+There are two broad categories of experiments in the "Layout" paper: success
+experiments and summary experiments. Success experiments explore success rates
+of the various layout algorithms as the number of holes increases. Summary
+experiments explore the overall performance of the layout algorithms (across
+all numbers of holes) as the site elongation ratio varies, or as the site
+orientation varies. See the paper for more information.
+
 The inner simulation procedure is run 10000 times for each number of holes in "Size Matters"
 (i.e. there are 10000 digs for each number of holes), with the treasure placed randomly each
 time. In the "Layout" article the procedure is run 8000 times for success experiments and
@@ -126,6 +133,43 @@ control what is triggered, for example if one wishes to use pre-generated data r
 than generating it which can take over 16 hours on a fast computer for "Layout"
 experiments (excluding the "supplemental" experiments not included in the paper
 which can take over 72 hours).
+
+By default the "go" variable `goGraphsAndTables` is `True`, the rest are `False`.
+When `LayoutExperiments.py` is run with these settings, the graphs and tables
+are generated using data in subdirectories of the `data` directory (except for
+supplemental graphs and tables). If you wish to run experiments that run
+simulations to generate that data, set any or all of the data generation
+"go" variables to `True`. As data generation can take a very long time
+(even on a fast computer), we recommend only setting `goSuccess` to `True`
+at first to test out data generation. The repository contains a full
+set of pre-generated data. The data generation "go" variables are as follows:
+-   `goSuccess` refers to success experiments to find success rates of the various
+    layout algorithms as the number of holes increases, for a few chosen site
+    elongation ratios and orientations. These data are stored in the
+    `data/success` directory and are used to create figures 3, 4, and 5.
+-   `goSummary` refers to summary experiments to find overall performance of the
+    various layout algorithms as the site elongation ratio varies, for a few
+    chosen site orientations. These data are stored in the `data/summary` directory
+    and are used to create figure 7 showing results for low intensity sampling.
+    The higher intensity results were exluded from the final version of the paper
+    due to space considerations.
+-   `goCaseStudies` refers to success experiments with the various case study
+    treasure shapes, oriented vertically and horizontally. These data
+    are stored in the `data/casestudies` directory and are used to create figure 9.
+-   `goRotation` refers to summary experiments to find the overall performance
+    of the various layout algorithms as the site orientation varies for a
+    few chosen elongation ratios. These data are saved in the `data/rotation`
+    directory and are used to create figure 6.
+-   `goRandomisedTreasure` refers to success experiments to find the 
+    success rates of the various layout algorithms when the site
+    area, elongation ratio, and orientation are randomised on each
+    iteration of the simulation. These data are stored in the
+    `data/randomtreasure` directory and are used to create figure 8.
+-   supplemental "go" variables refer to various experiments whose
+    data are used to produce supplemental graphs not presented in the
+    paper. These data are also stored in various subdirectories of
+    the `data` directory including those used by the experiments above
+    (`data/success` etc.).
 
 As well as running the simulations as described above, there is
 also the functionality to save a field (with holes and treasure) to a text file, by
@@ -437,8 +481,7 @@ These graphs show the success rates of the various algorithms (on the y axis) pl
 number of holes determined by the layout algorithm (on the x axis), for a treasure area of
 $100m^2$. Data are produced by `goSuccessData()` and are stored in the `data/success`
 directory. `goSuccessGraphs()` generates graphs in `graphs/success` showing success
-curves of various layout algorithms for various site areas, site elongation
-ratios, and orientations.
+curves of various layout algorithms for various site elongation ratios and orientations.
 
 **3** shows horizontal elongation results   
 **3A** is `success Horizontal ratio 1 fieldsize100 siteArea100.png`   
