@@ -171,6 +171,12 @@ set of pre-generated data. The data generation "go" variables are as follows:
     the `data` directory including those used by the experiments above
     (`data/success` etc.).
 
+To verify that you have created new data files using Windows File
+Explorer or MacOS Finder, navigate to to the subdirectory of the `data` directory
+for the data in question and sort by most recent `Date Modified` (not just `Date`).
+On Linux cd to the subdirectory and run `ls -lt`. The directory may also contain
+pre-generated supplemental data.
+
 As well as running the simulations as described above, there is
 also the functionality to save a field (with holes and treasure) to a text file, by
 calling `ExperimentRunner.printExperiment()` (which can also be triggered from
